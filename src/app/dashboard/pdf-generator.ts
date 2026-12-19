@@ -157,34 +157,42 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   // 1. Análise Macro (Centenas de variações via combinatória)
   const fFormat = crescFaturamento.toFixed(1);
   const yFormat = crescYTD.toFixed(1);
+  const refDate = new Date();
+  const refMonthAbbrev = refDate
+    .toLocaleDateString('pt-BR', { month: 'short' })
+    .replace('.', '')
+    .toUpperCase();
+  const refMonthLower = refMonthAbbrev.toLowerCase();
+  const refMonthRaw = refDate.toLocaleDateString('pt-BR', { month: 'long' });
+  const refMonthName = refMonthRaw.charAt(0).toUpperCase() + refMonthRaw.slice(1);
 
   if (crescFaturamento > 10 && crescYTD > 5) {
     const opening = pick(["A operação registra um momento de tração vigorosa.", "Performance de alto impacto confirmada.", "Ciclo de expansão acelerada detectado.", "Os indicadores financeiros demonstram força comercial exuberante."]);
-    const dataTxt = pick([`O salto expressivo de +${fFormat}% no período`, `O crescimento isolado de +${fFormat}%`, `O avanço consolidado de +${fFormat}% no ciclo`]);
+    const dataTxt = pick([`O salto expressivo de +${fFormat}% em ${refMonthName}`, `O crescimento isolado de +${fFormat}% em ${refMonthName}`, `O avanço consolidado de +${fFormat}% em ${refMonthName}`]);
     const impact = pick([`impulsiona o acumulado anual para +${yFormat}% (YTD)`, `corrobora a forte alta anual de +${yFormat}%`, `alavanca exponencialmente a meta anual (+${yFormat}% YTD)`]);
     const action = pick(["indicando execução perfeita das campanhas.", "colocando a distribuidora em posição de dominância.", "refletindo forte adesão do mercado ao mix."]);
     insights.push(`${opening} ${dataTxt} ${impact}, ${action}`);
   } else if (crescFaturamento > 0 && crescYTD < 0) {
     const opening = pick(["Um claro ponto de inflexão na curva.", "Reação estratégica identificada.", "Sinal fortíssimo de reversão de tendência.", "O período marca uma virada tática importante."]);
-    const dataTxt = pick([`A alta de +${fFormat}% neste ciclo`, `O crescimento pontual de +${fFormat}%`, `A resposta positiva de +${fFormat}% nas vendas`]);
+    const dataTxt = pick([`A alta de +${fFormat}% em ${refMonthName}`, `O crescimento pontual de +${fFormat}% em ${refMonthName}`, `A resposta positiva de +${fFormat}% em ${refMonthName}`]);
     const impact = pick([`traz um fôlego vital frente à retração acumulada (${yFormat}% YTD).`, `ajuda a estancar o sangramento do ano (${yFormat}% YTD).`, `mitiga significativamente as perdas do histórico anual (${yFormat}% YTD).`]);
     const action = pick(["É crucial dobrar a aposta nos canais que puxaram esse resultado.", "Manter a agressividade atual é imperativo para consolidar a recuperação.", "A diretoria deve capitalizar imediatamente sobre essas táticas recentes."]);
     insights.push(`${opening} ${dataTxt} ${impact} ${action}`);
   } else if (crescFaturamento < 0 && crescYTD > 0) {
     const opening = pick(["Cenário de alerta de curto prazo.", "Desaceleração estratégica detectada.", "Freio transacional inesperado.", "O radar aponta perda momentânea de tração."]);
-    const dataTxt = pick([`O recuo de ${fFormat}% no mês`, `A contração pontual de ${fFormat}%`, `A variação negativa de ${fFormat}% no faturamento`]);
+    const dataTxt = pick([`O recuo de ${fFormat}% em ${refMonthName}`, `A contração pontual de ${fFormat}% em ${refMonthName}`, `A variação negativa de ${fFormat}% em ${refMonthName}`]);
     const impact = pick([`contrasta fortemente com a saúde do ano (+${yFormat}% YTD).`, `acende um farol amarelo, mesmo com o ano superavitário (+${yFormat}% YTD).`, `interrompe a curva ascendente do acumulado (+${yFormat}% YTD).`]);
     const action = pick(["Fundamental auditar imediatamente o pipeline de clientes inativos.", "Medidas corretivas de giro e prospecção devem ser aplicadas.", "É recomendada uma blitz comercial para retomar o ritmo do trimestre."]);
     insights.push(`${opening} ${dataTxt} ${impact} ${action}`);
   } else if (crescFaturamento < -5) {
     const opening = pick(["Cenário de atenção executiva máxima.", "Alerta vermelho acionado nos indicadores.", "Quadro crítico de erosão de mercado.", "Desempenho deficitário alarmante."]);
-    const dataTxt = pick([`A retração expressiva de ${Math.abs(crescFaturamento).toFixed(1)}% no faturamento`, `O tombo de ${Math.abs(crescFaturamento).toFixed(1)}% nas vendas do ciclo`, `A queda severa de ${Math.abs(crescFaturamento).toFixed(1)}% financeira`]);
-    const impact = pick([`agrava o buraco anual que já está em ${yFormat}% (YTD).`, `soma-se ao cenário desafiador do acumulado (${yFormat}% YTD).`, `evidencia uma perda crônica de penetração no ano (${yFormat}% YTD).`]);
+    const dataTxt = pick([`A retração expressiva de ${Math.abs(crescFaturamento).toFixed(1)}% em ${refMonthName}`, `O tombo de ${Math.abs(crescFaturamento).toFixed(1)}% em ${refMonthName}`, `A queda severa de ${Math.abs(crescFaturamento).toFixed(1)}% em ${refMonthName}`]);
+    const impact = pick([`agrava o acumulado anual que já está em ${yFormat}% (YTD).`, `soma-se ao cenário desafiador do acumulado anual (${yFormat}% YTD).`, `evidencia uma perda crônica de penetração no acumulado anual (${yFormat}% YTD).`]);
     const action = pick(["O board deve acionar imediatamente planos de contingência e incentivos agressivos.", "Exige-se intervenção cirúrgica nas políticas de precificação e resgate de carteira.", "Um pente-fino urgente na base de clientes perdidos é inegociável."]);
     insights.push(`${opening} ${dataTxt} ${impact} ${action}`);
   } else {
     const opening = pick(["Comportamento de estabilidade transacional.", "Manutenção de patamar financeiro.", "Desempenho amplamente lateralizado.", "Fase de conservadorismo comercial."]);
-    const dataTxt = pick([`A variação suave de ${fFormat}%`, `A leve oscilação de ${fFormat}%`, `O movimento brando de ${fFormat}%`]);
+    const dataTxt = pick([`A variação suave de ${fFormat}% em ${refMonthName}`, `A leve oscilação de ${fFormat}% em ${refMonthName}`, `O movimento brando de ${fFormat}% em ${refMonthName}`]);
     const impact = pick(["aponta para a zona de estabilidade térmica do negócio.", "revela um período sem flutuações sistêmicas.", "indica uma manutenção madura da carteira atual."]);
     const action = pick(["Ações disruptivas de upsell são necessárias para criar novos picos.", "Novos saltos exigirão inovações no portfólio ou expansão territorial.", "Recomenda-se agressividade em campanhas para inflamar o crescimento."]);
     insights.push(`${opening} ${dataTxt} ${impact} ${action}`);
@@ -247,17 +255,17 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   const currYear = new Date().getFullYear();
   const prevYear = currYear - 1;
 
-  // Card 1: VENDAS TOTAIS
+  // Card 1: VOLUME TOTAL (C/ BONIFICAÇÃO)
   const cx1 = margin.left;
   doc.setFillColor(C.bgLight[0], C.bgLight[1], C.bgLight[2]);
   doc.roundedRect(cx1, y, cardW, cardH, 2, 2, 'F');
   doc.setFillColor(C.blue[0], C.blue[1], C.blue[2]);
   doc.rect(cx1, y, 2, cardH, 'F');
   
-  doc.setFontSize(5.5);
+  doc.setFontSize(5);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
-  doc.text('VENDAS TOTAIS', cx1 + 5, y + 6);
+  doc.text('VOLUME TOTAL (C/ BONIFICAÇÃO)', cx1 + 5, y + 6);
   
   doc.setFontSize(11);
   doc.setTextColor(C.textDark[0], C.textDark[1], C.textDark[2]);
@@ -268,26 +276,26 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
   doc.text(`${data.stats.totalOrders} pedidos emitidos`, cx1 + 5, y + 22);
 
-  // Card 2: FATURAMENTO
+  // Card 2: FATURAMENTO LÍQUIDO
   const cx2 = cx1 + cardW + cardGap;
   doc.setFillColor(C.bgLight[0], C.bgLight[1], C.bgLight[2]);
   doc.roundedRect(cx2, y, cardW, cardH, 2, 2, 'F');
   doc.setFillColor(C.green[0], C.green[1], C.green[2]);
   doc.rect(cx2, y, 2, cardH, 'F');
   
-  doc.setFontSize(5.5);
+  doc.setFontSize(5);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
-  doc.text('FATURAMENTO', cx2 + 5, y + 6);
+  doc.text('FATURAMENTO LÍQUIDO', cx2 + 5, y + 6);
   
   doc.setFontSize(11);
   doc.setTextColor(C.textDark[0], C.textDark[1], C.textDark[2]);
   doc.text(formatCurrency(data.faturamentoData.total), cx2 + 5, y + 14);
   
-  doc.setFontSize(5.5);
+  doc.setFontSize(4.8);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
-  doc.text(`${data.faturamentoData.count} pedidos faturados`, cx2 + 5, y + 22);
+  doc.text('*Exclui bonificações (Base Comissão)', cx2 + 5, y + 22);
 
   // Card 3: COMPARAÇÃO MÊS ATUAL / COMPARAÇÃO DO MÊS
   const cx3 = cx2 + cardW + cardGap;
@@ -296,16 +304,12 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   doc.setFillColor(C.green[0], C.green[1], C.green[2]);
   doc.rect(cx3, y, 2, cardH, 'F');
 
-  const refMonthAbbrev = new Date()
-    .toLocaleDateString('pt-BR', { month: 'short' })
-    .replace('.', '')
-    .toUpperCase();
   const card3Title =
     data.chartView === 'Mensal'
       ? `COMPARAÇÃO DO MÊS (${refMonthAbbrev})`
       : `COMPARAÇÃO MÊS ATUAL (${refMonthAbbrev})`;
   
-  doc.setFontSize(5.5);
+  doc.setFontSize(5);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
   doc.text(card3Title, cx3 + 5, y + 6);
@@ -315,16 +319,18 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   doc.setTextColor(colorYoy[0], colorYoy[1], colorYoy[2]);
   doc.text(`${crescFaturamento > 0 ? '+' : ''}${crescFaturamento.toFixed(1)}%`, cx3 + 5, y + 16);
   
-  doc.setFontSize(5.5);
+  doc.setFontSize(4.8);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
-  doc.text(`Período atual vs ${prevYear}`, cx3 + 5, y + 22);
+  doc.text(`Mês atual vs ${prevYear}`, cx3 + 5, y + 23);
   
   // Desenhar os mini-gráficos de barra
-  const barW = 6;
+  const barW = 5.5;
   const maxBarH = 8;
   const barBaseY = y + 20;
-  const barRightMargin = cx3 + cardW - 5;
+  const barRightMargin = cx3 + cardW - 3.5;
+  const rightBarX = barRightMargin - barW;
+  const leftBarX = rightBarX - 9;
   
   // Valores normalizados para o gráfico
   const maxVal = Math.max(data.faturamentoData.total, data.faturamentoAnoAnterior, 1);
@@ -333,15 +339,15 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   
   // Barra Ano Anterior (Cinza claro)
   doc.setFillColor(C.border[0], C.border[1], C.border[2]);
-  doc.rect(barRightMargin - barW * 2 - 3, barBaseY - h1, barW, h1, 'F');
+  doc.rect(leftBarX, barBaseY - h1, barW, h1, 'F');
   doc.setFontSize(4);
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
-  doc.text(String(prevYear), barRightMargin - barW * 2 - 3 + (barW/2), barBaseY + 3, { align: 'center' });
+  doc.text(`${refMonthLower} ${prevYear}`, leftBarX + barW / 2, barBaseY + 3, { align: 'center' });
   
   // Barra Ano Atual (Verde ou Vermelho)
   doc.setFillColor(colorYoy[0], colorYoy[1], colorYoy[2]);
-  doc.rect(barRightMargin - barW, barBaseY - h2, barW, h2, 'F');
-  doc.text(String(currYear), barRightMargin - barW + (barW/2), barBaseY + 3, { align: 'center' });
+  doc.rect(rightBarX, barBaseY - h2, barW, h2, 'F');
+  doc.text(`${refMonthLower} ${currYear}`, rightBarX + barW / 2, barBaseY + 3, { align: 'center' });
 
   // Card 4: ACUMULADO DO ANO (YTD)
   const cx4 = cx3 + cardW + cardGap;
@@ -350,7 +356,7 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   doc.setFillColor(C.cyan[0], C.cyan[1], C.cyan[2]);
   doc.rect(cx4, y, 2, cardH, 'F');
   
-  doc.setFontSize(5.5);
+  doc.setFontSize(5);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
   doc.text('ACUMULADO DO ANO (YTD)', cx4 + 5, y + 6);
