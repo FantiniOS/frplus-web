@@ -453,6 +453,7 @@ export default function DashboardPage() {
       
       await generateDashboardPDF({
         periodName: chartTitle,
+        chartView,
         usuarioNome: usuario?.nome || 'Usuário',
         stats,
         faturamentoData,
@@ -589,6 +590,7 @@ export default function DashboardPage() {
         <YoySalesCard
           currentValue={faturamentoData.total}
           previousValue={faturamentoAnoAnterior}
+          chartView={chartView}
         />
 
         {/* ===== CARD YTD ACUMULADO DO ANO ===== */}

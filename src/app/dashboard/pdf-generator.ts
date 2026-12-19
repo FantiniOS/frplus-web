@@ -34,6 +34,7 @@ function formatCurrency(val: number) {
 
 export interface DashboardPDFData {
   periodName: string;
+  chartView?: 'Mensal' | 'Anual' | 'Global';
   usuarioNome: string;
   stats: { totalSales: number; totalOrders: number; newClients: number; totalProducts: number };
   faturamentoData: { total: number; count: number };
@@ -288,17 +289,26 @@ export async function generateDashboardPDF(data: DashboardPDFData) {
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
   doc.text(`${data.faturamentoData.count} pedidos faturados`, cx2 + 5, y + 22);
 
-  // Card 3: COMPARAÇÃO ANO ANTERIOR
+  // Card 3: COMPARAÇÃO MÊS ATUAL / COMPARAÇÃO DO MÊS
   const cx3 = cx2 + cardW + cardGap;
   doc.setFillColor(C.bgLight[0], C.bgLight[1], C.bgLight[2]);
   doc.roundedRect(cx3, y, cardW, cardH, 2, 2, 'F');
   doc.setFillColor(C.green[0], C.green[1], C.green[2]);
   doc.rect(cx3, y, 2, cardH, 'F');
+
+  const refMonthAbbrev = new Date()
+    .toLocaleDateString('pt-BR', { month: 'short' })
+    .replace('.', '')
+    .toUpperCase();
+  const card3Title =
+    data.chartView === 'Mensal'
+      ? `COMPARAÇÃO DO MÊS (${refMonthAbbrev})`
+      : `COMPARAÇÃO MÊS ATUAL (${refMonthAbbrev})`;
   
   doc.setFontSize(5.5);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(C.textMuted[0], C.textMuted[1], C.textMuted[2]);
-  doc.text('COMPARAÇÃO ANO ANTERIOR', cx3 + 5, y + 6);
+  doc.text(card3Title, cx3 + 5, y + 6);
   
   doc.setFontSize(14);
   const colorYoy = crescFaturamento >= 0 ? C.green : [239, 68, 68]; // red-500

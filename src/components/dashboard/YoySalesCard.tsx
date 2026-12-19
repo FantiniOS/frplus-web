@@ -13,6 +13,8 @@ export interface YoySalesCardProps {
   currentLabel?: string;
   /** Label do período anterior (ex: "Ago 2025"). Quando omitido, gera automaticamente. */
   previousLabel?: string;
+  /** Visão ativa do filtro no Dashboard ('Mensal' | 'Anual' | 'Global'). */
+  chartView?: 'Mensal' | 'Anual' | 'Global';
 }
 
 // ——— Helpers ———
@@ -33,6 +35,7 @@ export function YoySalesCard({
   previousValue,
   currentLabel,
   previousLabel,
+  chartView,
 }: YoySalesCardProps) {
   const [showValues, setShowValues] = useState(false);
 
@@ -40,6 +43,11 @@ export function YoySalesCard({
   const cLabel = currentLabel ?? `${getMonthLabel(now)} ${now.getFullYear()}`;
   const pLabel =
     previousLabel ?? `${getMonthLabel(now)} ${now.getFullYear() - 1}`;
+  const monthAbbrev = getMonthLabel(now).toUpperCase();
+  const cardTitle =
+    chartView === 'Mensal'
+      ? `COMPARAÇÃO DO MÊS (${monthAbbrev})`
+      : `COMPARAÇÃO MÊS ATUAL (${monthAbbrev})`;
 
   // Fórmula YoY: ((ValorAtual - ValorAnoAnterior) / ValorAnoAnterior) * 100
   const diff =
@@ -74,9 +82,9 @@ export function YoySalesCard({
 
       <div className="relative z-10 flex flex-col h-full">
         {/* ——— Header ——— */}
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
-            Comparação Ano Anterior
+        <div className="flex items-center justify-between gap-1 mb-2">
+          <span className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-tight whitespace-nowrap truncate">
+            {cardTitle}
           </span>
           <div className="flex items-center gap-1.5">
             <div className="p-1 rounded-md bg-white/[0.05] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
